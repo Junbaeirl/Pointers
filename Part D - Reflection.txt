@@ -1,0 +1,33 @@
+Some characteristics of stack allocated memory are that they are automatically "deleted" or cleaned when the runPartA function ends.
+This is great because there is no need for other functions such as new or delete within runPartA to manually clean up the memory after the function has ended.
+An example of pointer to stack memory:
+Task* p1 = &t1;
+    Task* p2 = &t2;
+Above, (p1) stores the address of (t1) and does not own the object, it simply points to something that exists.
+Not using delete is important here because stack memory automatically cleans up for you when the function ends.
+
+Part B of the project showcases pointer to heap memory.
+An example of pointer to heap memory:
+Task* tasks = new Task[capacity];
+Above, this creates a new array using (new).
+This will later need to be ended by using delete to prevent memory leaks.
+
+Part C of the project shows a "smart pointer". These pointers are able to automatically delete memory like in part A but also behave like pointers in part B of the project.
+Smart pointers use std::unique_ptr<Task[]>. This allows it to control the heap memory and automatically delete memory when the function ends, in this case (runPartC).
+TaskManager owns the memory and automatically manages heap memory when it is ended as well.
+
+(delete) was used in partB of the project because memory was used with (new). Heap memory does not automatically clean itself up like stack-allocated memory would.
+Therefor delete is used to manually cleanup heap memory after the function has ended to avoid memory leaks.
+
+In partA, the ownership of the memory is the stack itself because it is allocated to the stack. As a result, the stack will automatically clean the memory after it ends.
+
+In PartB, the ownership of the memory is the array that it is assigned to. This gives the programmer more control because of the pointer that the array is assigned as.
+In return, this also means that the programmer is also responsible for implementing a delete function to avoid memory leakage.
+
+In partC, TaskManager is used and inside it "tasks" has sole ownership of the memory heap. No other pointer delete or "own" it.
+This differs from raw pointers as they have no ownership rules. Using unique_ptr prevents other pointers from deleting the same memory, in the case of Part B where you have manual deletion,
+it would not be possible to delete memory that is used by "tasks" within TaskManager.
+Smart pointers also share the same characteristics as partA because it also automatically deletes memory when its function ends.
+
+By far, Smart Pointers(PartC) is the safest method to use because it not only stops other points from deleting its memory.
+It also has strict ownership rules embedded that take the best of both partA and B combined to maximize memory management as well as safeguards memory from code that could potentially alter or delete it.
